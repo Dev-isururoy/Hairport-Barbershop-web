@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairport Barbershop | Kandy</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#0a0a0a',      /* Darker black for background */
+                        'brand-dark-gray': '#1a1a1a',  /* Secondary background */
+                        'brand-gold': '#d4af37',
+                        'brand-bronze': '#cd7f32',
+                        'brand-cream': '#e5e5e5',      /* Muted white for text */
+                        'brand-charcoal': '#2d2d2d',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'dark-texture': "linear-gradient(to bottom, rgba(10,10,10,0.95), rgba(10,10,10,0.98)), url('https://www.transparenttextures.com/patterns/cubes.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dark Theme Global Styles */
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3);
+            color: transparent;
+        }
+
+        /* Gold Border Effect */
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+        .gold-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            z-index: -1;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37; 
+        }
+
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- Preloader -->
+    <div class="loader-overlay" id="preloader">
+        <div class="text-center">
+            <h1 class="text-brand-gold font-serif text-5xl italic tracking-wider opacity-0" id="loader-text">Hairport</h1>
+            <div class="h-0.5 bg-brand-gold w-0 mx-auto mt-4" id="loader-line"></div>
+            <p class="text-xs text-gray-500 mt-2 tracking-[0.3em] uppercase opacity-0" id="loader-sub">First Class Grooming</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center" id="navbar">
+        <a href="#" class="text-2xl font-serif font-bold tracking-widest text-brand-cream z-50">HAIRPORT<span class="text-brand-gold">.</span></a>
+        
+        <div class="hidden md:flex space-x-12 items-center text-brand-cream font-medium text-sm tracking-widest uppercase">
+            <a href="#about" class="hover:text-brand-gold transition-colors duration-300">About</a>
+            <a href="#services" class="hover:text-brand-gold transition-colors duration-300">Experience</a>
+            <a href="#gallery" class="hover:text-brand-gold transition-colors duration-300">Gallery</a>
+            <a href="#contact" class="px-6 py-2 border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-black transition-all duration-300">Book Now</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden z-50 text-brand-cream">
+            <i data-lucide="menu" class="w-8 h-8"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[700px] w-full flex items-center overflow-hidden bg-brand-black">
+        <!-- Background Split -->
+        <div class="absolute inset-0 w-full h-full flex flex-col lg:flex-row">
+            <!-- Text Side (Dark) -->
+            <div class="w-full lg:w-1/2 bg-brand-black h-full relative z-10 flex flex-col justify-center px-6 lg:px-24">
+                <!-- Background Texture -->
+                <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
+                
+                <div class="relative z-10">
+                    <div class="overflow-hidden mb-2">
+                         <!-- Removed specific building name, replaced with City/Country -->
+                         <p class="hero-tag text-brand-gold uppercase tracking-[0.3em] text-sm font-semibold translate-y-full">Kandy, Sri Lanka</p>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h1 class="hero-title text-5xl lg:text-7xl font-serif font-medium text-white leading-[1.1] translate-y-full">
+                            First Class <br>
+                            <span class="italic text-brand-gold">Grooming</span>
+                        </h1>
+                    </div>
+                    <div class="overflow-hidden mt-8 max-w-md">
+                        <p class="hero-desc text-gray-400 text-lg leading-relaxed translate-y-full">
+                            Kandy's premier destination for the modern gentleman. Experience the perfect layover with precision cuts and styling.
+                        </p>
+                    </div>
+                    <div class="overflow-hidden mt-10">
+                        <a href="tel:0710363030" class="hero-btn translate-y-full bg-brand-gold text-black px-8 py-4 font-serif italic text-lg hover:bg-white transition-colors duration-300 flex items-center gap-3 w-fit group">
+                            Book Your Seat
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Image Side -->
+            <div class="w-full lg:w-1/2 h-full relative z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/50 to-transparent z-10 lg:bg-gradient-to-r"></div>
+                
+                <!-- 
+                   Updated Hero Image: Modern, Dark Aesthetic
+                -->
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop" 
+                     onerror="this.onerror=null;this.src='https://imgur.com/IYVN5x5.jpg';"
+                     alt="Hairport Barbershop Interior" 
+                     class="w-full h-full object-cover hero-image scale-110 opacity-0"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Badge (Gold on Dark) -->
+    <div class="fixed bottom-8 right-8 z-40 hidden md:block text-brand-gold animate-spin-slow mix-blend-screen">
+        <svg viewBox="0 0 100 100" width="120" height="120">
+            <defs>
+                <path id="circle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+            </defs>
+            <text font-size="11" fill="currentColor" font-family="Montserrat" font-weight="bold" letter-spacing="2">
+                <textPath xlink:href="#circle">
+                    FIRST CLASS • HAIRPORT • KANDY •
+                </textPath>
+            </text>
+        </svg>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 lg:px-24 bg-brand-dark-gray relative">
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="relative about-img-wrapper opacity-0 translate-y-12">
+                <div class="absolute -top-4 -left-4 w-full h-full border border-brand-gold/30"></div>
+                <!-- Updated About Image: Modern Barbering Action/Detail -->
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop" alt="Barber Tools" class="w-full h-[600px] object-cover shadow-2xl relative z-10 filter brightness-90 hover:brightness-100 transition-all duration-700">
+                
+                <div class="absolute -bottom-10 -right-10 bg-black border border-brand-gold/20 p-8 max-w-xs z-20 text-white shadow-xl hidden lg:block">
+                    <p class="font-serif italic text-xl leading-relaxed text-brand-gold">"In the shadows, style shines brightest."</p>
+                </div>
+            </div>
+            
+            <div class="space-y-8 about-text opacity-0 translate-y-12">
+                <div class="flex items-center gap-4">
+                    <div class="h-[1px] w-12 bg-brand-gold"></div>
+                    <span class="uppercase tracking-widest text-sm text-brand-gold font-bold">The Vibe</span>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-serif text-white">Shadow & <br><span class="italic text-gray-500">Steel</span>.</h2>
+                <p class="text-gray-400 leading-loose">
+                    Welcome to the dark side of grooming. Located at the Kodithuwakkuarachchi Building, Hairport brings you first-class service in an atmosphere of midnight luxury.
+                </p>
+                <p class="text-gray-400 leading-loose">
+                    From the exposed brick to the vintage leather seating, every detail is curated for your comfort. It's not just a haircut; it's a statement.
+                </p>
+                
+                <div class="pt-4 grid grid-cols-2 gap-8 border-t border-white/10 mt-8">
+                    <div>
+                        <h3 class="text-4xl font-serif text-brand-gold mb-2">VIP</h3>
+                        <p class="text-sm uppercase tracking-wider text-gray-500">Service</p>
+                    </div>
+                    <div>
+                        <h3 class="text-4xl font-serif text-brand-gold mb-2">Kandy</h3>
+                        <p class="text-sm uppercase tracking-wider text-gray-500">Sri Dalada Veediya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offerings Section (Replaced Pricing with Offerings) -->
+    <section id="services" class="py-24 bg-black text-brand-cream relative overflow-hidden">
+        <!-- Abstract Lights -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-brand-gold/20 to-transparent"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 service-header opacity-0">
+                <h2 class="text-5xl font-serif mb-4 text-white">Our Offerings</h2>
+                <p class="text-brand-gold italic font-serif">Tailored services for the discerning gentleman</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+                
+                <!-- Service Item 1 -->
+                <div class="service-item flex items-start gap-6 opacity-0 translate-y-8">
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Precision Haircuts</h3>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            Expert consultation followed by a precision cut tailored to your head shape and style. Finished with premium styling products.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 -->
+                <div class="service-item flex items-start gap-6 opacity-0 translate-y-8">
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                        <i data-lucide="star" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Beard Sculpting</h3>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            Detailed lining and shaping to compliment your facial structure, including hot towel treatment and beard oil application.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 -->
+                <div class="service-item flex items-start gap-6 opacity-0 translate-y-8">
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Traditional Shaves</h3>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            The classic straight razor experience. Includes pre-shave oil, hot lather, and a cooling post-shave massage.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Item 4 -->
+                <div class="service-item flex items-start gap-6 opacity-0 translate-y-8">
+                    <div class="w-12 h-12 rounded-full border border-brand-gold/30 flex items-center justify-center shrink-0 text-brand-gold">
+                        <i data-lucide="droplet" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Hair Treatment</h3>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            Deep conditioning, scalp treatments, and color services available upon request for complete hair health.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-16 opacity-0 service-item">
+                <a href="tel:0710363030" class="inline-block border-b border-brand-gold text-brand-gold hover:text-white pb-1 transition-colors">Contact us for appointments and consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Aesthetic Showcase -->
+    <section id="gallery" class="py-24 px-4 bg-brand-dark-gray">
+        <div class="text-center mb-16">
+            <span class="text-brand-gold tracking-widest uppercase text-sm font-bold">The Studio</span>
+            <h2 class="text-4xl font-serif mt-4 text-white">Modern Industrial Design</h2>
+        </div>
+
+        <div class="max-w-7xl mx-auto h-[600px] flex gap-2 md:gap-4 overflow-hidden gallery-container">
+            <!-- Updated with User Images - Text Overlays Removed -->
+            <div class="gallery-panel flex-1 h-full bg-cover bg-center rounded-sm transition-[flex] duration-700 ease-in-out hover:flex-[3] relative overflow-hidden group cursor-pointer" 
+                 style="background-image: url('https://imgur.com/MCStI4z.jpg');">
+                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+            </div>
+            
+            <div class="gallery-panel flex-[3] h-full bg-cover bg-center rounded-sm transition-[flex] duration-700 ease-in-out hover:flex-[3] relative overflow-hidden group cursor-pointer" 
+                 style="background-image: url('https://imgur.com/lg4iyYI.jpg');">
+                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+            </div>
+
+            <div class="gallery-panel flex-1 h-full bg-cover bg-center rounded-sm transition-[flex] duration-700 ease-in-out hover:flex-[3] relative overflow-hidden group cursor-pointer" 
+                 style="background-image: url('https://imgur.com/ILyVXc9.jpg');">
+                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black text-white pt-24 pb-12 relative overflow-hidden border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-16 relative z-10">
+            <!-- Brand -->
+            <div class="footer-col opacity-0 translate-y-8">
+                <h2 class="text-4xl font-serif font-bold mb-6 text-brand-gold">HAIRPORT.</h2>
+                <p class="text-gray-500 leading-relaxed mb-6">
+                    Elevating the standard of male grooming in Kandy.<br> Open daily from 9 AM.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:border-brand-gold hover:text-brand-gold transition-all">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:border-brand-gold hover:text-brand-gold transition-all">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="footer-col opacity-0 translate-y-8">
+                <h3 class="text-xl font-serif italic text-white mb-6">Quick Links</h3>
+                <ul class="space-y-4 text-gray-500">
+                    <li><a href="#about" class="hover:text-brand-gold transition-colors">About Us</a></li>
+                    <li><a href="#services" class="hover:text-brand-gold transition-colors">Offerings</a></li>
+                    <li><a href="#gallery" class="hover:text-brand-gold transition-colors">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col opacity-0 translate-y-8">
+                <h3 class="text-xl font-serif italic text-white mb-6">Contact</h3>
+                <ul class="space-y-4 text-gray-500">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5 mt-1 shrink-0 text-brand-gold"></i>
+                        <span>Kodithuwakkuarachchi Building,<br>23/1 Sri Dalada Veediya,<br>Kandy 20000</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="phone" class="w-5 h-5 shrink-0 text-brand-gold"></i>
+                        <a href="tel:0710363030" class="hover:text-white transition-colors">071 036 3030</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="clock" class="w-5 h-5 shrink-0 text-brand-gold"></i>
+                        <span>Opens 9 AM Daily</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center text-gray-600 text-sm">
+            &copy; 2024 Hairport Barbershop. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader Animation
+        const masterTimeline = gsap.timeline();
+
+        masterTimeline
+            .to("#loader-text", { opacity: 1, duration: 1, ease: "power2.out" })
+            .to("#loader-sub", { opacity: 1, duration: 0.8 }, "-=0.5")
+            .to("#loader-line", { width: "100px", duration: 0.8, ease: "power2.inOut" }, "-=0.8")
+            .to("#loader-text", { y: -20, opacity: 0, duration: 0.5, delay: 0.5 })
+            .to("#loader-sub", { y: -20, opacity: 0, duration: 0.5 }, "<")
+            .to("#loader-line", { width: "0", opacity: 0, duration: 0.5 }, "<")
+            .to("#preloader", { y: "-100%", duration: 1, ease: "expo.inOut" })
+            
+            // Hero Animations
+            .to(".hero-image", { scale: 1, opacity: 1, duration: 1.5, ease: "power2.out" }, "-=0.5")
+            .to(".hero-tag", { y: 0, duration: 0.8, ease: "power3.out" }, "-=1")
+            .to(".hero-title", { y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+            .to(".hero-desc", { y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+            .to(".hero-btn", { y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6");
+
+        // Navbar Scroll Effect (Dark Mode Optimized)
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10');
+                nav.classList.remove('py-6');
+                nav.classList.add('py-4');
+            } else {
+                nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // About Section Animations
+        gsap.to(".about-img-wrapper", {
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 70%",
+            },
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out"
+        });
+
+        gsap.to(".about-text", {
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 60%",
+            },
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            delay: 0.2,
+            ease: "power3.out"
+        });
+
+        // Services Stagger Animation
+        const serviceTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#services",
+                start: "top 70%",
+            }
+        });
+
+        serviceTl.to(".service-header", { opacity: 1, duration: 0.8 })
+                 .to(".service-item", {
+                     opacity: 1,
+                     y: 0,
+                     duration: 0.8,
+                     stagger: 0.2,
+                     ease: "power2.out"
+                 }, "-=0.4");
+
+        // Footer Animation
+        gsap.to(".footer-col", {
+            scrollTrigger: {
+                trigger: "footer",
+                start: "top 80%",
+            },
+            y: 0,
+            opacity: 1,
+            stagger: 0.2,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+    </script>
+</body>
+</html>
